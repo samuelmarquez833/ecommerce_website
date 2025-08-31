@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .back{
+            margin: 50px 0 0 0;
+        }
+
+
+        #transactions-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .transaction {
+            display: flex;
+            gap: 20px; /* espacio entre columnas */
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            align-items: center;
+        }
+
+        .transaction > div {
+            flex: 1; /* que cada columna tome espacio igual */
+            white-space: nowrap; /* evitar saltos de línea */
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+    </style>
+</head>
+<body>
+    <h1>Profile Panel</h1>
+    <section class="sections">
+        <section class="datos">
+            <h2>cambiar tus tados</h2>
+            <div class="username"> <p>Username: </p> <input class="userName_input" type="text" placeholder="New Username"><button class="change_user_name">Change Username</button></div>
+            <div class="password"> <p>Password: </p> <input class="password_input" type="password" placeholder="New Password"><button class="change_password">Change Password</button></div>
+        </section>
+        <section class="carrito">
+            <h2>Carrito de compras</h2>
+            <div class="products"></div>
+        </section>
+        <section class="historial">
+            <h2>Historial de movimientos</h2>
+            <div class="transactions-container"></div>
+        </section>
+    </section>
+    <a href="products" class="back">Go Back</a>
+
+    <script src="/script.js"></script>
+</body>
+</html>
