@@ -5,7 +5,37 @@ const path = require("path");
 const authController = require('../controllers/authController');
 const { validateRegister } = require('../middlewares/validateAuth');
 
+
+const csrf = require("csurf");
+const csrfProtection = csrf({ cookie: true });
+
 // ────────── GET ──────────
+
+// Ruta vulnerable: hace admin al usuario logueado SIN token CSRF
+router.post("/unsafe-make-admin", (req, res) => {
+  if (!req.isAuthenticated?.() || !req.user) {
+    return res.status(401).json({ error: "No autenticado" });
+  }
+
+  console.log(`⚠️ HICE ADMIN al user ${req.user.username} (DEMO vulnerable)`);
+  res.json({ ok: true, msg: "Hecho admin (vulnerable a CSRF)" });
+});
+
+
+
+
+
+
+
+
+
+
+router.get("/csrf-token", csrfProtection, (req, res) => {
+  const token = req.csrfToken();
+  console.log("🔹 Token generado y enviado al cliente:", token);
+  res.json({ csrfToken: token });
+
+});
 
 // Login page
 router.get('/login', (req, res) => {
@@ -27,6 +57,11 @@ router.post('/register', validateRegister, authController.register);
 // Login usando Passport
 router.post(
   '/login',
+  csrfProtection,
+  (req, res, next) => {
+    console.log("✅ Token recibido en /login:", req.headers["csrf-token"] || req.body._csrf);
+    next();
+  },
   passport.authenticate("local"),
   (req, res) => {
     res.json({ message: "Login exitoso", user: req.user });

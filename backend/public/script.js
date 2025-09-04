@@ -51,16 +51,23 @@ if (loginForm) {
   const sectionError = document.querySelector('.auth-errors'); // o usa '#id' si tiene id
 
 
-loginForm.addEventListener('submit', e => {
+loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const alias = document.querySelector('#login-username').value;
   userName = alias;
   const password = document.querySelector('#login-password').value;
 
+
+  const res = await fetch("/auth/csrf-token");
+  const { csrfToken } = await res.json();
+
   fetch('http://localhost:3000/auth/login', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 
+      'Content-Type': 'application/json',
+      "CSRF-Token": csrfToken 
+     },
     body: JSON.stringify({ alias, password })
   })
     .then(response => {

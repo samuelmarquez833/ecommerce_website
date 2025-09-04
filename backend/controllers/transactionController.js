@@ -4,7 +4,7 @@ const productService = require('../services/transactionService');
 exports.getProduct = async (req, res) => {
     const{vendedor_alias, producto, price} = req.body;
 
-    try{
+    try{z
         const userId = req.session.passport.user;
         await productService.getProduct(userId, vendedor_alias, producto, price);
         return res.status(200).json({ mensaje: 'Compra registrada con exito' });   

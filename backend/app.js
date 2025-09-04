@@ -8,14 +8,19 @@ const bcrypt = require('bcrypt');
 const passport = require("passport");
 const bodyParser = require('body-parser');
 
+const cookieParser = require("cookie-parser");
+
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const transactionRoutes = require('./routes/transactionRoutes');
 const cartRoutes = require('./routes/cartRoutes');
 const userRoutes = require('./routes/userRoutes');
+
 require("./passport")(passport);
 
 const app = express();
+app.use(cookieParser());
+
 
 // Middleware
 app.use(cors());
