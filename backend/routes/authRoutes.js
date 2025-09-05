@@ -3,26 +3,13 @@ const router = express.Router(); // correcto
 const passport = require("passport");
 const path = require("path");
 const authController = require('../controllers/authController');
-const { validateRegister } = require('../middlewares/validateAuth');
+const { sanitizeRegister, validateRegister } = require('../middlewares/register');
 
 
 const csrf = require("csurf");
 const csrfProtection = csrf({ cookie: true });
 
 // ────────── GET ──────────
-
-// Ruta vulnerable: hace admin al usuario logueado SIN token CSRF
-router.post("/unsafe-make-admin", (req, res) => {
-  if (!req.isAuthenticated?.() || !req.user) {
-    return res.status(401).json({ error: "No autenticado" });
-  }
-
-  console.log(`⚠️ HICE ADMIN al user ${req.user.username} (DEMO vulnerable)`);
-  res.json({ ok: true, msg: "Hecho admin (vulnerable a CSRF)" });
-});
-
-
-
 
 
 
@@ -52,7 +39,7 @@ router.get('/register', (req, res) => {
 // ────────── POST ──────────
 
 // Register usando tu service + middleware de validación
-router.post('/register', validateRegister, authController.register);
+router.post('/register', sanitizeRegister, validateRegister, authController.register);
 
 // Login usando Passport
 router.post(

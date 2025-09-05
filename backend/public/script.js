@@ -1,6 +1,4 @@
 
-
-
 /*-------------------------------------- REGISTER*/
 
 const registerForm = document.getElementById('auth-register-form');
@@ -28,7 +26,6 @@ registerForm.addEventListener('submit', e => {
         registerForm.reset();
         sectionError.classList.remove('visible');
         window.location.href = '/product/products';
-
       } else {
         console.error(`❌ Error ${response.status}:`, data.error);
         sectionError.classList.add('visible');

@@ -1,17 +1,4 @@
-
 const passport = require("passport");
-
-exports.validateRegister = (req, res, next) => {
-    const { alias, password } = req.body;
-    
-    if (!alias || alias.trim() === '' || alias.length < 3) {
-        return res.status(400).json({ error: 'Alias inválido o muy corto' });
-    }
-    if (!password || password.trim() === '' || password.length < 6) {
-        return res.status(400).json({ error: 'Contraseña inválida o muy corta' });
-    }
-    next();
-};
 
 
 

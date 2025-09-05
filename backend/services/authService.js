@@ -11,7 +11,7 @@ exports.registerUser = async (alias, password) => {
         const error = new Error('Usuario ya existe');
         error.code = 'USER_EXISTS';
         throw error;
-        // como aqui estas sen un servicion no puedes enviar cosas al cliente desde aqui por eso se ponen detalles del error, se crea un codigo. no puedes poner un return res.status().json()...
+        // como aqui estas en un servicion no puedes enviar cosas al cliente desde aqui por eso se ponen detalles del error, se crea un codigo. no puedes poner un return res.status().json()...
     } 
 
     const salt = await bcrypt.genSalt(saltRounds);
@@ -21,17 +21,16 @@ exports.registerUser = async (alias, password) => {
     try{
         await client.query('INSERT INTO users(alias, password) VALUES($1, $2)', [alias, hash]);
         const row = await client.query('SELECT * FROM users WHERE alias = ($1)', [alias]);
-        
+
         const id = row.rows[0]?.id;
         return {userId: id, username: alias };
-
-        
-
     }catch (e){
         e.code = 'DB_ERROR';
         throw e; 
     }
 }
+
+
 
 
 
